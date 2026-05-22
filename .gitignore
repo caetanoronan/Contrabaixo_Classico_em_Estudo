@@ -1,0 +1,20 @@
+# Arquivos de áudio
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.flac
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Builds
+dist/
+build/
+node_modules/

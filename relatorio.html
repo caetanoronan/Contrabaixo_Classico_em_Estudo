@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#2f5f54" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <title>Relatório | Contrabaixo Clássico em Estudo</title>
+  <style>
+    :root {
+      --bg: #f7fcfd;
+      --bg-2: #e5f5f9;
+      --surface: rgba(255, 255, 255, 0.97);
+      --surface-2: rgba(230, 247, 244, 0.90);
+      --panel: #ffffff;
+      --paper: #fffdf8;
+      --ink: #172033;
+      --muted: #364d58;
+      --line: rgba(38, 87, 78, 0.20);
+      --accent: #2f5f54;
+      --soft: rgba(47, 95, 84, 0.14);
+      --shadow: 0 18px 42px rgba(31, 46, 55, 0.12);
+      --radius: 8px;
+      --focus: 0 0 0 3px rgba(47, 95, 84, 0.24);
+      --color-theory: #6366f1;
+      --color-score: #ec4899;
+      --color-keyboard: #f59e0b;
+      --color-instrument: #8b5cf6;
+      --title-color: #15222e;
+      --title-shadow: none;
+      --subtitle-bg: rgba(255, 255, 255, 0.82);
+      --subtitle-border: rgba(38, 87, 78, 0.16);
+      --subtitle-shadow: 0 10px 24px rgba(31, 46, 55, 0.08);
+      --tag-bg: linear-gradient(135deg, rgba(185, 28, 28, 0.16), rgba(29, 78, 216, 0.14));
+      --tag-text: #0f172a;
+      --tag-border: rgba(47, 95, 84, 0.22);
+      --panel-rainbow:
+        linear-gradient(
+          135deg,
+          color-mix(in srgb, #6366f1 9%, var(--surface)),
+          color-mix(in srgb, #ec4899 8%, var(--surface)),
+          color-mix(in srgb, #f59e0b 8%, var(--surface)),
+          color-mix(in srgb, #2ca25f 9%, var(--surface)),
+          color-mix(in srgb, #8b5cf6 8%, var(--surface))
+        );
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0a1318;
+      --bg-2: #0f1f2a;
+      --surface: rgba(15, 32, 46, 0.98);
+      --surface-2: rgba(22, 51, 70, 0.95);
+      --panel: var(--surface);
+      --paper: var(--surface-2);
+      --ink: #f0f9fc;
+      --muted: #a8d8e1;
+      --line: rgba(177, 224, 208, 0.35);
+      --accent: #4ade80;
+      --soft: rgba(74, 222, 128, 0.14);
+      --muted: #c4e3ea;
+      --line: rgba(177, 224, 208, 0.40);
+      --title-color: transparent;
+      --title-shadow: 0 1px 0 rgba(0, 0, 0, 0.52), 0 0 14px rgba(74, 222, 128, 0.22);
+      --rainbow-text: linear-gradient(90deg, #ff6b6b, #ffd43b, #51cf66, #22b8cf, #4dabf7, #da77f2, #ff6b6b);
+      --subtitle-bg: rgba(15, 32, 46, 0.82);
+      --subtitle-border: rgba(196, 227, 234, 0.22);
+      --subtitle-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
+      --tag-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(74, 222, 128, 0.12));
+      --tag-text: #f8fffd;
+      --tag-border: rgba(196, 227, 234, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", "Segoe UI Variable", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 14%, rgba(99, 102, 241, 0.18), transparent 28%),
+        radial-gradient(circle at 86% 16%, rgba(236, 72, 153, 0.18), transparent 30%),
+        radial-gradient(circle at 78% 72%, rgba(245, 158, 11, 0.16), transparent 32%),
+        radial-gradient(circle at 18% 84%, rgba(44, 162, 95, 0.18), transparent 30%),
+        linear-gradient(125deg, var(--bg), #eef2ff, #fdf2f8, #fff7ed, #ecfdf5, var(--bg-2));
+      background-size: 120% 120%, 120% 120%, 120% 120%, 120% 120%, 360% 360%;
+      animation: rainbowDrift 22s ease-in-out infinite;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "𝄞  ♫  ♪  ♬  ♯  ♭  ♮";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      color: var(--accent);
+      font-size: clamp(2.7rem, 8vw, 7rem);
+      line-height: 1.55;
+      letter-spacing: 0.2em;
+      opacity: 0.045;
+      transform: rotate(-8deg) translate(-3%, 3%);
+      white-space: pre-wrap;
+    }
+    button { font: inherit; cursor: pointer; }
+    a:focus-visible, button:focus-visible { outline: none; box-shadow: var(--focus); }
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 20px 0 36px;
+    }
+    .topbar, .nav, .tabs {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar { justify-content: space-between; padding-bottom: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+    .brand strong, .brand span { display: block; }
+    .brand span, .sub, .lead { color: var(--muted); }
+    .nav { justify-content: flex-end; }
+    .nav a, .tab, .icon-button, .link-button {
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+    }
+    .nav a.primary, .tab.active, .link-button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+    .icon-button { width: 40px; padding: 0; }
+    .hero, .card, .tabs {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel-rainbow);
+      background-size: 280% 280%;
+      box-shadow: var(--shadow);
+      animation: panelRainbowDrift 20s ease-in-out infinite;
+      backdrop-filter: blur(12px);
+    }
+    .hero {
+      min-height: 320px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(290px, 0.58fr);
+      gap: 18px;
+      margin-bottom: 18px;
+      padding: clamp(22px, 4vw, 44px);
+      border-top: 5px solid var(--color-instrument);
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3, .brand strong, .stat strong {
+      color: var(--title-color);
+      text-shadow: var(--title-shadow);
+      text-wrap: balance;
+    }
+    html[data-theme="dark"] h1,
+    html[data-theme="dark"] h2,
+    html[data-theme="dark"] h3,
+    html[data-theme="dark"] .brand strong,
+    html[data-theme="dark"] .stat strong {
+      background: var(--rainbow-text);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: titleRainbowShift 14s linear infinite;
+    }
+    h1 { margin-bottom: 14px; font-size: clamp(2.2rem, 5vw, 4.7rem); line-height: 0.96; letter-spacing: 0; }
+    h2 { margin-bottom: 8px; font-size: clamp(1.3rem, 2vw, 2rem); }
+    h3 { margin-bottom: 8px; font-size: 1rem; }
+    .lead, .sub { line-height: 1.55; }
+    .lead, .sub, .brand span, .row, .resource, td, th, p { text-wrap: pretty; }
+    .tabs { padding: 10px; margin-bottom: 18px; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .card { padding: 18px; }
+    .wide { grid-column: 1 / -1; }
+    .tag {
+      display: inline-flex;
+      min-height: 30px;
+      border-radius: var(--radius);
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border: 1px solid var(--tag-border);
+      padding: 5px 9px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .sub {
+      display: block;
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--subtitle-border);
+      background: var(--subtitle-bg);
+      box-shadow: var(--subtitle-shadow);
+    }
+    .list { display: grid; gap: 10px; margin-top: 12px; }
+    .row, .resource {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      padding: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); background: var(--paper); }
+    th, td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 10px; text-align: left; vertical-align: top; }
+    th { background: var(--soft); color: var(--accent); }
+    .diagram {
+      width: 100%;
+      min-height: 280px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+    }
+    .diagram svg { width: min(100%, 520px); height: auto; display: block; }
+    .figure-media { display: grid; gap: 10px; }
+    .figure-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      object-fit: contain;
+    }
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .figure-grid.two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .figure-grid .figure-media { padding: 14px; }
+    .figure-grid .figure-media h3 { font-size: 0.98rem; margin-bottom: 4px; }
+    .resource { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .resource a { background: var(--soft); color: var(--accent); }
+    .footer { color: var(--muted); text-align: center; padding-top: 12px; }
+    @keyframes rainbowDrift {
+      0%, 100% { background-position: 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 50%; }
+      50% { background-position: 8% 6%, 92% 10%, 86% 88%, 12% 92%, 100% 50%; }
+    }
+    @keyframes panelRainbowDrift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes titleRainbowShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @media (max-width: 860px) { .hero, .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      .shell { width: min(100% - 20px, 1180px); padding-top: 10px; }
+      .topbar { align-items: stretch; flex-direction: column; }
+      .nav, .tabs { justify-content: stretch; }
+      .nav a, .tab { flex: 1 1 auto; }
+      .hero, .card { padding: 14px; }
+      .resource { align-items: stretch; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2v20M8 5c-2 3-2 11 0 14M16 5c2 3 2 11 0 14M6 10h12M6 14h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <strong>Relatório do Produto</strong>
+          <span>Resumo visual e pedagógico do projeto</span>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Navegação principal">
+        <a class="primary" href="index.html">Abrir app</a>
+        <button class="icon-button" id="themeBtn" title="Alternar tema" aria-label="Alternar tema">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <article>
+        <span class="tag">documentação pedagógica</span>
+        <h1>Produto-base para contrabaixo clássico.</h1>
+        <p class="lead">
+          Esta pasta reúne a estrutura do contrabaixo clássico, já adaptada para cordas Mi, Lá, Ré e Sol, afinação por quartas e leitura principal em clave de Fá.
+        </p>
+      </article>
+      <aside class="card" aria-label="Resumo das seções do relatório">
+        <span class="tag">estrutura</span>
+        <h2>Mapa de organização das figuras</h2>
+        <div class="list">
+          <div class="row">Visão: abertura com o corpo do baixo.</div>
+          <div class="row">Mapa: braço do contrabaixo e posições.</div>
+          <div class="row">Arco: pegadas e trajetória do arco.</div>
+          <div class="row">Corpo: partes do instrumento e apoio.</div>
+        </div>
+      </aside>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Seções do relatório">
+      <button class="tab active" data-tab="visao" role="tab">Visão geral</button>
+      <button class="tab" data-tab="mapa" role="tab">Mapa do braço</button>
+      <button class="tab" data-tab="arco" role="tab">Arco</button>
+      <button class="tab" data-tab="corpo" role="tab">Corpo</button>
+      <button class="tab" data-tab="materiais" role="tab">Materiais</button>
+      <button class="tab" data-tab="proximos" role="tab">Próximos passos</button>
+    </nav>
+
+    <section class="tab-content active" id="visao" role="tabpanel">
+      <div class="grid">
+        <article class="card">
+          <span class="tag">objetivo</span>
+          <h2>Visão geral do estudo</h2>
+          <p class="sub">A tela principal reúne mapa do braço, escalas, som, metrônomo, timer, rotina e diário local.</p>
+          <div class="list">
+            <div class="row">Cordas padrão: Mi, Lá, Ré e Sol.</div>
+            <div class="row">Afinação por quartas, diferente do violoncelo.</div>
+            <div class="row">Leitura principal em clave de Fá.</div>
+            <div class="row">Produto estático, responsivo e pronto para GitHub Pages.</div>
+          </div>
+        </article>
+        <article class="card">
+          <span class="tag">adaptação</span>
+          <h2>Adaptação em relação ao violoncelo</h2>
+          <table>
+            <thead><tr><th>Violoncelo</th><th>Contrabaixo clássico</th></tr></thead>
+            <tbody>
+              <tr><td>Dó, Sol, Ré, Lá</td><td>Mi, Lá, Ré, Sol</td></tr>
+              <tr><td>Afinação por quintas</td><td>Afinação por quartas</td></tr>
+              <tr><td>Digitação de cello</td><td>Meia posição, primeira posição e posições graves do baixo</td></tr>
+              <tr><td>Arco de cello</td><td>Espaço para arco francês/alemão</td></tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="card figure-media wide">
+          <span class="tag">visão geral</span>
+          <h2>Corpo do baixo</h2>
+          <p class="sub">Imagem de abertura do instrumento para contextualizar o relatório logo no início.</p>
+          <img src="corpo_arco_baixo_2.png" alt="Corpo do contrabaixo com arco" />
+        </article>
+      </div>
+    </section>
+
+    <section class="tab-content" id="mapa" role="tabpanel">
+      <article class="card figure-media">
+        <span class="tag">modelo musical</span>
+        <h2>Mapa do braço</h2>
+        <p class="sub">O mapa principal foi preparado com cordas em colunas e posições em linhas, usando Mi, Lá, Ré e Sol como cordas abertas.</p>
+        <img src="Bass_chart.jpg" alt="Mapa do braço do contrabaixo" />
+      </article>
+    </section>
+
+    <section class="tab-content" id="arco" role="tabpanel">
+      <article class="card figure-media">
+        <span class="tag">técnica</span>
+        <h2>Arco francês e arco alemão</h2>
+        <p class="sub">Esta seção organiza a pegada, a preparação da mão e a região do arco em que o som é iniciado.</p>
+        <div class="figure-grid two-up">
+          <article class="card figure-media">
+            <span class="tag">francês</span>
+            <h3>Pegada francesa - frente</h3>
+            <img src="French bow hold front.jpg" alt="Pegada francesa do arco, vista frontal" />
+          </article>
+          <article class="card figure-media">
+            <span class="tag">francês</span>
+            <h3>Pegada francesa - costas</h3>
+            <img src="French bow hold back.jpg" alt="Pegada francesa do arco, vista traseira" />
+          </article>
+          <article class="card figure-media">
+            <span class="tag">francês</span>
+            <h3>Pegada alternativa</h3>
+            <img src="Alternative French bow hold.jpg" alt="Pegada francesa alternativa do arco" />
+          </article>
+          <article class="card figure-media">
+            <span class="tag">alemão</span>
+            <h3>Preparação da mão</h3>
+            <img src="Handshake preparation.jpg" alt="Preparação de mão para arco alemão" />
+          </article>
+          <article class="card figure-media">
+            <span class="tag">alemão</span>
+            <h3>Pegada alemã - frente</h3>
+            <img src="German bow hold front.jpg" alt="Pegada alemã do arco, vista frontal" />
+          </article>
+          <article class="card figure-media">
+            <span class="tag">alemão</span>
+            <h3>Pegada alemã - costas</h3>
+            <img src="German bow hold back.jpg" alt="Pegada alemã do arco, vista traseira" />
+          </article>
+        </div>
+        <div class="figure-grid">
+          <article class="card figure-media">
+            <span class="tag">ferrule</span>
+            <h3>No talão</h3>
+            <img src="Bow at the frog.jpg" alt="Arco no talão, início do movimento" />
+          </article>
+          <article class="card figure-media">
+            <span class="tag">meio</span>
+            <h3>No meio do arco</h3>
+            <img src="Bow at the middle.jpg" alt="Arco no meio do comprimento" />
+          </article>
+          <article class="card figure-media">
+            <span class="tag">ponta</span>
+            <h3>Na ponta</h3>
+            <img src="Bow at the tip.jpg" alt="Arco próximo da ponta" />
+          </article>
+        </div>
+        <article class="card figure-media" style="margin-top: 14px;">
+          <span class="tag">referência</span>
+          <h3>Comparação geral</h3>
+          <img src="Arco contrabaixo alemao e frances.jpg" alt="Comparação entre arco alemão e francês no contrabaixo" />
+        </article>
+      </article>
+    </section>
+
+    <section class="tab-content" id="corpo" role="tabpanel">
+      <article class="card figure-media">
+        <span class="tag">instrumento</span>
+        <h2>Corpo, postura e apoio</h2>
+        <p class="sub">Esta seção reúne corpo do contrabaixo, postura em pé, postura sentado, espigão, cavalete, pestana e voluta.</p>
+        <img src="corpo_arco_baixo.png" alt="Corpo do contrabaixo com arco" />
+      </article>
+    </section>
+
+    <section class="tab-content" id="materiais" role="tabpanel">
+      <article class="card">
+        <span class="tag">arquivos futuros</span>
+        <h2>Materiais e referências</h2>
+        <div class="list">
+          <div class="resource"><span>Braço do contrabaixo</span><span>Bass_chart.jpg</span></div>
+          <div class="resource"><span>Partes do contrabaixo</span><span>corpo_arco_baixo.png</span></div>
+          <div class="resource"><span>Arco francês</span><span>French bow hold front/back</span></div>
+          <div class="resource"><span>Arco alemão</span><span>German bow hold front/back</span></div>
+          <div class="resource"><span>Trajetória do arco</span><span>Bow at the frog/middle/tip</span></div>
+          <div class="resource"><span>História do contrabaixo</span><span>imagem futura</span></div>
+          <div class="resource"><span>Visão geral</span><span>corpo_arco_baixo_2.png</span></div>
+          <div class="resource"><span>Método base</span><span>Movimentos básicos na performance do contrabaixo.pdf</span></div>
+          <div class="resource"><span>Leitura complementar</span><span><a href="https://www.stringbassonline.com/bassbasics.html" target="_blank" rel="noreferrer noopener">stringbassonline.com/bassbasics</a></span></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="tab-content" id="proximos" role="tabpanel">
+      <article class="card">
+        <span class="tag">para o próximo chat</span>
+        <h2>Próximos passos</h2>
+        <p class="sub">Continuar por etapas: imagens reais, revisão das posições, repertório inicial e publicação no repositório criado.</p>
+      </article>
+    </section>
+
+    <p class="footer">Relatório-base criado para o produto Contrabaixo Clássico em Estudo.</p>
+  </main>
+
+  <script>
+    const tabs = [...document.querySelectorAll('.tab')];
+    const contents = [...document.querySelectorAll('.tab-content')];
+    const themeBtn = document.getElementById('themeBtn');
+    function applyTheme() {
+      document.documentElement.dataset.theme = localStorage.getItem('bass-theme') || 'light';
+    }
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((item) => item.classList.remove('active'));
+        contents.forEach((item) => item.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+    themeBtn.addEventListener('click', () => {
+      const current = localStorage.getItem('bass-theme') || 'light';
+      localStorage.setItem('bass-theme', current === 'dark' ? 'light' : 'dark');
+      applyTheme();
+    });
+    applyTheme();
+  </script>
+</body>
+</html>

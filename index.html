@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#2f5f54" />
+  <meta name="application-name" content="Contrabaixo Clássico em Estudo" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Contrabaixo Clássico" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>Contrabaixo Clássico em Estudo | Mapa e Rotina</title>
+  <style>
+    :root {
+      --bg: #f7fcfd;
+      --bg-2: #e5f5f9;
+      --surface: rgba(255, 255, 255, 0.97);
+      --surface-2: rgba(230, 247, 244, 0.90);
+      --panel: #ffffff;
+      --paper: #fffdf8;
+      --ink: #172033;
+      --muted: #364d58;
+      --line: rgba(38, 87, 78, 0.20);
+      --accent: #2f5f54;
+      --accent-2: #41ae76;
+      --accent-3: #1e8449;
+      --accent-soft: rgba(47, 95, 84, 0.14);
+      --gold: #d79b34;
+      --shadow: 0 18px 42px rgba(31, 46, 55, 0.12);
+      --radius: 8px;
+      --focus: 0 0 0 3px rgba(47, 95, 84, 0.24);
+      --string-e: #6f3f7a;
+      --string-a: #2f5f54;
+      --string-d: #2f8f7b;
+      --string-g: #c98233;
+      --color-theory: #6366f1;
+      --color-score: #ec4899;
+      --color-keyboard: #f59e0b;
+      --color-instrument: #8b5cf6;
+      --title-color: #15222e;
+      --title-shadow: none;
+      --subtitle-bg: rgba(255, 255, 255, 0.82);
+      --subtitle-border: rgba(38, 87, 78, 0.16);
+      --subtitle-shadow: 0 10px 24px rgba(31, 46, 55, 0.08);
+      --tag-bg: linear-gradient(135deg, rgba(185, 28, 28, 0.16), rgba(29, 78, 216, 0.14));
+      --tag-text: #0f172a;
+      --tag-border: rgba(47, 95, 84, 0.22);
+      --panel-rainbow:
+        linear-gradient(
+          135deg,
+          color-mix(in srgb, #6366f1 9%, var(--surface)),
+          color-mix(in srgb, #ec4899 8%, var(--surface)),
+          color-mix(in srgb, #f59e0b 8%, var(--surface)),
+          color-mix(in srgb, #2ca25f 9%, var(--surface)),
+          color-mix(in srgb, #8b5cf6 8%, var(--surface))
+        );
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0a1318;
+      --bg-2: #0f1f2a;
+      --surface: rgba(15, 32, 46, 0.98);
+      --surface-2: rgba(22, 51, 70, 0.95);
+      --panel: var(--surface);
+      --paper: var(--surface-2);
+      --ink: #f0f9fc;
+      --muted: #a8d8e1;
+      --line: rgba(177, 224, 208, 0.35);
+      --accent: #4ade80;
+      --accent-2: #22c55e;
+      --accent-3: #16a34a;
+      --accent-soft: rgba(74, 222, 128, 0.14);
+      --shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+      --muted: #c4e3ea;
+      --line: rgba(177, 224, 208, 0.40);
+      --title-color: transparent;
+      --title-shadow: 0 1px 0 rgba(0, 0, 0, 0.52), 0 0 14px rgba(74, 222, 128, 0.22);
+      --rainbow-text: linear-gradient(90deg, #ff6b6b, #ffd43b, #51cf66, #22b8cf, #4dabf7, #da77f2, #ff6b6b);
+      --subtitle-bg: rgba(15, 32, 46, 0.82);
+      --subtitle-border: rgba(196, 227, 234, 0.22);
+      --subtitle-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
+      --tag-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(74, 222, 128, 0.12));
+      --tag-text: #f8fffd;
+      --tag-border: rgba(196, 227, 234, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", "Segoe UI Variable", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 14%, rgba(99, 102, 241, 0.18), transparent 28%),
+        radial-gradient(circle at 86% 16%, rgba(236, 72, 153, 0.18), transparent 30%),
+        radial-gradient(circle at 78% 72%, rgba(245, 158, 11, 0.16), transparent 32%),
+        radial-gradient(circle at 18% 84%, rgba(44, 162, 95, 0.18), transparent 30%),
+        linear-gradient(125deg, var(--bg), #eef2ff, #fdf2f8, #fff7ed, #ecfdf5, var(--bg-2));
+      background-size: 120% 120%, 120% 120%, 120% 120%, 120% 120%, 360% 360%;
+      animation: rainbowDrift 22s ease-in-out infinite;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      content: "𝄞  ♫  ♪  ♬  ♯  ♭  ♮";
+      display: block;
+      color: var(--accent);
+      font-size: clamp(2.7rem, 8vw, 7rem);
+      line-height: 1.55;
+      letter-spacing: 0.2em;
+      opacity: 0.045;
+      transform: rotate(-8deg) translate(-3%, 3%);
+      white-space: pre-wrap;
+    }
+
+    body::after {
+      content: "♩   𝅝   𝅗𝅥   𝅘𝅥   𝅘𝅥𝅮";
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 4vw;
+      color: var(--color-score);
+      font-size: clamp(2rem, 6vw, 5.8rem);
+      opacity: 0.055;
+    }
+
+    button, input, select, textarea { font: inherit; }
+    button, select, input[type="checkbox"] { cursor: pointer; }
+    button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: none;
+      box-shadow: var(--focus);
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: min(1240px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 20px 0 36px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      color: var(--accent);
+      box-shadow: var(--shadow);
+      flex: 0 0 auto;
+    }
+
+    .brand strong, .brand span { display: block; }
+    .brand span, .sub, .lead { color: var(--muted); }
+
+    .nav, .hero-actions, .toolbar, .controls, .chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav { justify-content: flex-end; }
+
+    .nav a, .icon-button, .primary, .secondary, .ghost, .chip {
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 12px;
+      font-weight: 700;
+      line-height: 1;
+      backdrop-filter: blur(12px);
+    }
+
+    .primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .secondary {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .ghost { background: transparent; }
+    .icon-button { width: 40px; padding: 0; }
+
+    .hero, .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel-rainbow);
+      background-size: 280% 280%;
+      box-shadow: var(--shadow);
+      animation: panelRainbowDrift 20s ease-in-out infinite;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero {
+      min-height: 440px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 18px;
+      border-top: 5px solid var(--color-instrument);
+      padding: clamp(18px, 3vw, 34px);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3, .brand strong, .stat strong {
+      color: var(--title-color);
+      text-shadow: var(--title-shadow);
+      text-wrap: balance;
+    }
+    html[data-theme="dark"] h1,
+    html[data-theme="dark"] h2,
+    html[data-theme="dark"] h3,
+    html[data-theme="dark"] .brand strong,
+    html[data-theme="dark"] .stat strong {
+      background: var(--rainbow-text);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: titleRainbowShift 14s linear infinite;
+    }
+    h1 {
+      max-width: 780px;
+      margin-bottom: 14px;
+      font-size: clamp(2.25rem, 5.6vw, 5rem);
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+
+    h2 { margin-bottom: 8px; font-size: clamp(1.35rem, 2vw, 2rem); }
+    h3 { margin-bottom: 8px; font-size: 1rem; }
+    .lead { max-width: 720px; font-size: clamp(1rem, 1.8vw, 1.22rem); line-height: 1.55; }
+    .sub {
+      margin: 0;
+      line-height: 1.45;
+      display: block;
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--subtitle-border);
+      background: var(--subtitle-bg);
+      box-shadow: var(--subtitle-shadow);
+    }
+    .lead, .sub, .brand span, .row, .resource, td, th, p { text-wrap: pretty; }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .stat strong { display: block; color: var(--accent); font-size: 1.5rem; }
+    .stat span { color: var(--muted); font-size: 0.88rem; }
+
+    .bass-figure {
+      min-height: 360px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      overflow: hidden;
+    }
+
+    .bass-figure svg {
+      width: min(100%, 430px);
+      height: auto;
+      display: block;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(310px, 0.55fr);
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    .panel { padding: 18px; }
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .field { display: grid; gap: 6px; min-width: min(100%, 220px); }
+    .field label { color: var(--muted); font-size: 0.82rem; font-weight: 700; }
+    select, textarea {
+      width: 100%;
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 8px 10px;
+    }
+    textarea { min-height: 78px; resize: vertical; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+    .fingerboard-wrap {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(23, 35, 42, 0.03), transparent);
+      overflow-x: visible;
+    }
+
+    .fingerboard {
+      display: grid;
+      grid-template-columns: 86px repeat(4, minmax(66px, 1fr));
+    }
+
+    .fb-cell, .fb-head, .fb-string {
+      min-height: 58px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 6px;
+      text-align: center;
+      background: var(--paper);
+    }
+
+    .fb-head {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .fb-head span { font-size: 0.72rem; text-transform: none; }
+
+    .fb-string {
+      color: #fff;
+      background: var(--string-color);
+      font-weight: 800;
+    }
+
+    .fb-string span { display: block; font-size: 0.78rem; opacity: 0.88; }
+
+    .fb-cell::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: var(--string-thickness, 2px);
+      background: color-mix(in srgb, var(--string-color) 66%, var(--ink));
+      transform: translateX(-50%);
+      opacity: 0.55;
+    }
+
+    .note-pill {
+      position: relative;
+      z-index: 1;
+      min-width: 38px;
+      min-height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--panel);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      padding: 4px 8px;
+      font-weight: 900;
+    }
+
+    .fb-cell.in-scale .note-pill {
+      background: var(--note-color);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 18px rgba(23, 35, 42, 0.2);
+    }
+
+    .fb-cell.root .note-pill { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .fb-cell.target { background: color-mix(in srgb, var(--note-color) 17%, var(--paper)); }
+    .finger {
+      position: absolute;
+      right: 5px;
+      bottom: 4px;
+      z-index: 1;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 32px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 6px 9px;
+      background: var(--paper);
+      font-weight: 700;
+    }
+
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--dot); }
+
+    .practice-card, .routine, .metronome, .journal-list { display: grid; gap: 12px; }
+    .timer-face {
+      display: grid;
+      place-items: center;
+      min-height: 132px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      color: var(--accent);
+      font-size: clamp(2.5rem, 7vw, 4.2rem);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meter { height: 10px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; }
+    .meter span { display: block; width: 0%; height: 100%; background: var(--accent); }
+    .beat-row { display: flex; align-items: center; gap: 10px; }
+    .beat-light {
+      width: 22px;
+      height: 22px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+      transition: transform 0.08s ease, background 0.08s ease;
+    }
+    .beat-light.on { background: var(--gold); transform: scale(1.2); }
+
+    .routine-step {
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px;
+      background: var(--paper);
+    }
+
+    .routine-step input { width: 20px; height: 20px; accent-color: var(--accent); }
+    .badge {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border: 1px solid var(--tag-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 900;
+    }
+    .routine-step strong, .routine-step span { display: block; }
+    .routine-step span { color: var(--muted); font-size: 0.88rem; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .journal-entry {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px;
+      background: var(--paper);
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .empty { color: var(--muted); font-style: italic; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      z-index: 50;
+      max-width: min(520px, calc(100% - 32px));
+      transform: translateX(-50%) translateY(130%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      color: var(--ink);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      transition: transform 0.22s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .footer { color: var(--muted); text-align: center; padding-top: 16px; font-size: 0.9rem; }
+
+    @keyframes rainbowDrift {
+      0%, 100% { background-position: 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 50%; }
+      50% { background-position: 8% 6%, 92% 10%, 86% 88%, 12% 92%, 100% 50%; }
+    }
+
+    @keyframes panelRainbowDrift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes titleRainbowShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @media (max-width: 980px) {
+      .hero, .grid, .cards { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .shell { width: min(100% - 20px, 1240px); padding-top: 10px; }
+      .topbar, .panel-header { align-items: stretch; flex-direction: column; }
+      .nav, .toolbar, .controls, .hero-actions { justify-content: stretch; }
+      .nav a, .primary, .secondary, .ghost { flex: 1 1 auto; }
+      .panel, .hero { padding: 14px; }
+      .hero-stats { grid-template-columns: 1fr; }
+      .fingerboard { grid-template-columns: 64px repeat(4, minmax(48px, 1fr)); }
+      .fb-cell, .fb-head, .fb-string { min-height: 54px; padding: 4px; }
+      .note-pill { min-width: 32px; min-height: 30px; padding: 3px 6px; font-size: 0.84rem; }
+      .routine-step { grid-template-columns: 36px 1fr; }
+      .routine-step input { grid-column: 1 / -1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2v20M8 5c-2 3-2 11 0 14M16 5c2 3 2 11 0 14M6 10h12M6 14h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <strong>Contrabaixo Clássico em Estudo</strong>
+          <span>Leitura, cordas, posições e rotina diária</span>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#mapa">Mapa</a>
+        <a href="#rotina">Rotina</a>
+        <a href="relatorio.html">Relatório</a>
+        <button class="icon-button" id="themeBtn" title="Alternar tema" aria-label="Alternar tema">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <article class="hero-copy">
+        <div>
+          <h1>Contrabaixo Clássico em Estudo</h1>
+          <p class="lead">
+            Um produto-base para estudar contrabaixo clássico com afinação em quartas, leitura em clave de Fá, posições da mão esquerda, arco e rotina diária.
+          </p>
+          <div class="hero-actions">
+            <a class="primary" href="#mapa">Abrir mapa</a>
+            <a class="secondary" href="#rotina">Começar rotina</a>
+            <a class="ghost" href="relatorio.html">Ver relatório</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>4</strong><span>Cordas: Mi, Lá, Ré e Sol</span></div>
+          <div class="stat"><strong>4ª</strong><span>Afinação por quartas</span></div>
+          <div class="stat"><strong>Fá</strong><span>Clave principal de leitura</span></div>
+        </div>
+      </article>
+
+      <aside class="bass-figure" aria-label="Diagrama vertical do contrabaixo clássico">
+        <img src="Fuga_bach.png" alt="Figura de abertura com referência visual do contrabaixo" style="width:min(100%, 430px); height:auto; display:block;" />
+      </aside>
+    </section>
+
+    <section class="grid" id="mapa">
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 id="mapTitle">Mapa do braço e das escalas</h2>
+            <p class="sub" id="scaleText">Cordas abertas, semitons, posições iniciais e digitação básica.</p>
+          </div>
+          <div class="toolbar">
+            <div class="field">
+              <label for="scaleSelect">Escala</label>
+              <select id="scaleSelect"></select>
+            </div>
+            <div class="field">
+              <label for="viewSelect">Camada</label>
+              <select id="viewSelect">
+                <option value="scale">Notas da escala</option>
+                <option value="all">Todas as notas</option>
+                <option value="open">Cordas abertas</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="primary" id="playScaleBtn">Tocar escala</button>
+          <button class="secondary" id="challengeBtn">Novo desafio</button>
+          <button class="ghost" id="clearBtn">Limpar</button>
+        </div>
+        <div class="legend" id="scaleLegend" aria-label="Notas da escala"></div>
+        <div class="fingerboard-wrap" style="margin-top: 12px;">
+          <div class="fingerboard" id="fingerboard" aria-label="Mapa do braço do contrabaixo"></div>
+        </div>
+      </article>
+
+      <aside class="panel practice-card">
+        <div>
+          <h2>Foco do dia</h2>
+          <p class="sub" id="challengeText">Escolha uma escala e toque lentamente em duas cordas vizinhas.</p>
+        </div>
+        <div class="chips" id="focusChips"></div>
+        <div class="metronome">
+          <h3>Metrônomo</h3>
+          <div class="field">
+            <label for="bpmRange">BPM <strong id="bpmLabel">60</strong></label>
+            <input id="bpmRange" type="range" min="36" max="120" value="60" />
+          </div>
+          <div class="beat-row">
+            <div class="beat-light" id="beatLight" aria-hidden="true"></div>
+            <span class="sub" id="metroStatus">Parado</span>
+          </div>
+          <div class="controls">
+            <button class="secondary" id="metroStart">Iniciar</button>
+            <button class="ghost" id="metroStop">Parar</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid" id="rotina">
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Rotina de estudo</h2>
+            <p class="sub">Blocos curtos para som, leitura, posição e arco.</p>
+          </div>
+          <div class="controls">
+            <button class="secondary" data-time="300">5 min</button>
+            <button class="secondary" data-time="600">10 min</button>
+            <button class="secondary" data-time="900">15 min</button>
+          </div>
+        </div>
+        <div class="timer-face" id="timer">10:00</div>
+        <div class="meter" aria-hidden="true" style="margin: 12px 0;"><span id="timerBar"></span></div>
+        <div class="controls">
+          <button class="primary" id="timerStart">Iniciar</button>
+          <button class="ghost" id="timerPause">Pausar</button>
+          <button class="ghost" id="timerReset">Reiniciar</button>
+        </div>
+        <div class="routine" id="routineList" style="margin-top: 14px;"></div>
+      </article>
+
+      <aside class="panel">
+        <h2>Diário</h2>
+        <p class="sub">Uma anotação breve depois do estudo ajuda a registrar o progresso.</p>
+        <div class="field" style="margin-top: 12px;">
+          <label for="journalText">Registro</label>
+          <textarea id="journalText" placeholder="Ex.: Mi maior ficou mais estável na corda Lá."></textarea>
+        </div>
+        <div class="controls" style="margin-top: 10px;">
+          <button class="primary" id="saveJournal">Salvar</button>
+          <button class="ghost" id="clearJournal">Limpar diário</button>
+        </div>
+        <div class="journal-list" id="journalList"></div>
+      </aside>
+    </section>
+
+    <section class="cards">
+      <article class="panel">
+        <h2>Cordas</h2>
+        <p class="sub">Afinação padrão do grave para o agudo: Mi, Lá, Ré e Sol.</p>
+      </article>
+      <article class="panel">
+        <h2>Leitura</h2>
+        <p class="sub">A clave de Fá é a referência principal. Depois entram imagens e métodos específicos do contrabaixo.</p>
+      </article>
+      <article class="panel">
+        <h2>Próxima etapa</h2>
+        <p class="sub">Revisar imagens, incluir postura e história do instrumento, e fechar o material pedagógico do contrabaixo.</p>
+      </article>
+    </section>
+
+    <p class="footer">Produto-base criado para estudo e publicação independente do contrabaixo clássico.</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const noteNames = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B'];
+    const noteLabels = { C: 'Dó', 'C#': 'Dó#', D: 'Ré', Eb: 'Mib', E: 'Mi', F: 'Fá', 'F#': 'Fá#', G: 'Sol', 'G#': 'Sol#', A: 'Lá', Bb: 'Sib', B: 'Si' };
+    const noteColors = { C: '#315f72', 'C#': '#6f5fb8', D: '#2f8f7b', Eb: '#9b5d3e', E: '#b54a53', F: '#7c3f58', 'F#': '#8d7c2f', G: '#38764d', 'G#': '#b46c44', A: '#c98233', Bb: '#64727a', B: '#4f6f9f' };
+    const strings = [
+      { name: 'E', label: 'Mi', octave: 1, color: 'var(--string-e)', thickness: '5px' },
+      { name: 'A', label: 'Lá', octave: 1, color: 'var(--string-a)', thickness: '4px' },
+      { name: 'D', label: 'Ré', octave: 2, color: 'var(--string-d)', thickness: '3px' },
+      { name: 'G', label: 'Sol', octave: 2, color: 'var(--string-g)', thickness: '2px' }
+    ];
+    const positions = [
+      { label: 'Aberta', semitone: 0, finger: '0' },
+      { label: 'Meia', semitone: 1, finger: '1' },
+      { label: '1ª', semitone: 2, finger: '1' },
+      { label: '2ª baixa', semitone: 3, finger: '2' },
+      { label: '2ª', semitone: 4, finger: '2' },
+      { label: '3ª', semitone: 5, finger: '4' },
+      { label: '4ª', semitone: 7, finger: 'pos' },
+      { label: '5ª', semitone: 9, finger: 'pos' },
+      { label: 'Oitava', semitone: 12, finger: '8ª' }
+    ];
+    const scales = {
+      E: { name: 'Mi maior', root: 'E', notes: ['E', 'F#', 'G#', 'A', 'B', 'C#', 'D#'], text: 'Escala natural para começar na corda Mi e perceber a afinação em quartas.' },
+      A: { name: 'Lá maior', root: 'A', notes: ['A', 'B', 'C#', 'D', 'E', 'F#', 'G#'], text: 'Boa para relacionar cordas Lá, Ré e Sol com mudanças de posição.' },
+      D: { name: 'Ré maior', root: 'D', notes: ['D', 'E', 'F#', 'G', 'A', 'B', 'C#'], text: 'Escala central para leitura em clave de Fá e controle de mão esquerda.' },
+      G: { name: 'Sol maior', root: 'G', notes: ['G', 'A', 'B', 'C', 'D', 'E', 'F#'], text: 'Trabalha a corda Sol e o registro mais cantabile do instrumento.' },
+      F: { name: 'Fá maior', root: 'F', notes: ['F', 'G', 'A', 'Bb', 'C', 'D', 'E'], text: 'Escala útil para revisar semitons e notas com bemol.' },
+      minorE: { name: 'Mi menor natural', root: 'E', notes: ['E', 'F#', 'G', 'A', 'B', 'C', 'D'], text: 'Boa sonoridade inicial para estudo lento e sustentado.' }
+    };
+    const routine = [
+      ['Som aberto', 'Cordas soltas com arco lento e peso controlado.'],
+      ['Leitura', 'Nomear notas em clave de Fá antes de tocar.'],
+      ['Posição', 'Localizar meia posição e primeira posição sem tensão.'],
+      ['Escala', 'Tocar a escala escolhida em andamento lento.'],
+      ['Registro', 'Anotar uma dificuldade e uma melhora.']
+    ];
+    const challenges = [
+      'Toque duas cordas soltas alternando arco inteiro e meio arco.',
+      'Encontre a tônica da escala em duas cordas diferentes.',
+      'Toque a escala escolhida descendo mais devagar do que subindo.',
+      'Cante a nota antes de tocar no contrabaixo.',
+      'Faça quatro notas com metrônomo lento e pare para respirar.'
+    ];
+
+    const scaleSelect = document.getElementById('scaleSelect');
+    const viewSelect = document.getElementById('viewSelect');
+    const fingerboard = document.getElementById('fingerboard');
+    const mapTitle = document.getElementById('mapTitle');
+    const scaleText = document.getElementById('scaleText');
+    const scaleLegend = document.getElementById('scaleLegend');
+    const focusChips = document.getElementById('focusChips');
+    const challengeText = document.getElementById('challengeText');
+    const themeBtn = document.getElementById('themeBtn');
+    const toast = document.getElementById('toast');
+    const bpmRange = document.getElementById('bpmRange');
+    const bpmLabel = document.getElementById('bpmLabel');
+    const beatLight = document.getElementById('beatLight');
+    const metroStatus = document.getElementById('metroStatus');
+    const timer = document.getElementById('timer');
+    const timerBar = document.getElementById('timerBar');
+    const journalText = document.getElementById('journalText');
+    const journalList = document.getElementById('journalList');
+
+    let audioContext;
+    let metroId;
+    let timerId;
+    let totalSeconds = 600;
+    let remainingSeconds = 600;
+
+    function noteAt(openNote, semitone) {
+      const start = noteNames.indexOf(openNote);
+      return noteNames[(start + semitone) % noteNames.length];
+    }
+    function getScale() { return scales[scaleSelect.value] || scales.E; }
+    function ensureAudio() {
+      if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioContext.state === 'suspended') audioContext.resume();
+      return audioContext;
+    }
+    function pitchFrequency(note) {
+      const midiMap = { C: 36, 'C#': 37, D: 38, Eb: 39, E: 40, F: 41, 'F#': 42, G: 43, 'G#': 44, A: 45, Bb: 46, B: 47 };
+      return 440 * Math.pow(2, (midiMap[note] - 69) / 12);
+    }
+    function playTone(frequency, duration = 0.22, volume = 0.12, type = 'sine') {
+      const context = ensureAudio();
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      oscillator.type = type;
+      oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(0.0001, context.currentTime);
+      gain.gain.exponentialRampToValueAtTime(volume, context.currentTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + duration);
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.start();
+      oscillator.stop(context.currentTime + duration + 0.03);
+    }
+    function playNote(note) { playTone(pitchFrequency(note), 0.35, 0.1, 'triangle'); }
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+    function renderScaleOptions() {
+      Object.entries(scales).forEach(([key, scale]) => {
+        const option = document.createElement('option');
+        option.value = key;
+        option.textContent = scale.name;
+        scaleSelect.appendChild(option);
+      });
+    }
+    function renderLegend(scale) {
+      scaleLegend.innerHTML = '';
+      scale.notes.forEach((note) => {
+        const item = document.createElement('span');
+        item.className = 'legend-item';
+        item.innerHTML = `<span class="dot" style="--dot:${noteColors[note]}"></span>${noteLabels[note]}`;
+        scaleLegend.appendChild(item);
+      });
+    }
+    function renderFocus(scale) {
+      focusChips.innerHTML = '';
+      [`Tônica: ${noteLabels[scale.root]}`, `Afinação: quartas`, viewSelect.value === 'all' ? 'Mapa cromático' : 'Mapa seletivo'].forEach((text) => {
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.textContent = text;
+        focusChips.appendChild(chip);
+      });
+    }
+    function renderFingerboard() {
+      const scale = getScale();
+      const view = viewSelect.value;
+      mapTitle.textContent = `Mapa da escala de ${scale.name}`;
+      scaleText.textContent = scale.text;
+      renderLegend(scale);
+      renderFocus(scale);
+      fingerboard.innerHTML = '';
+      const first = document.createElement('div');
+      first.className = 'fb-head';
+      first.textContent = 'Posição';
+      fingerboard.appendChild(first);
+      strings.forEach((string) => {
+        const head = document.createElement('div');
+        head.className = 'fb-string';
+        head.style.setProperty('--string-color', string.color);
+        head.innerHTML = `${string.label}<span>${string.name}${string.octave}</span>`;
+        fingerboard.appendChild(head);
+      });
+      positions.forEach((position) => {
+        const label = document.createElement('div');
+        label.className = 'fb-head';
+        label.innerHTML = `${position.label}<br><span>${position.finger}</span>`;
+        fingerboard.appendChild(label);
+        strings.forEach((string) => {
+          const note = noteAt(string.name, position.semitone);
+          const inScale = scale.notes.includes(note);
+          const isRoot = note === scale.root;
+          const shouldShow = view === 'all' || (view === 'open' && position.semitone === 0) || inScale;
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          cell.className = 'fb-cell';
+          cell.style.setProperty('--string-color', string.color);
+          cell.style.setProperty('--string-thickness', string.thickness);
+          cell.style.setProperty('--note-color', noteColors[note]);
+          if (inScale) cell.classList.add('in-scale');
+          if (isRoot) cell.classList.add('root');
+          if (shouldShow) cell.classList.add('target');
+          cell.innerHTML = shouldShow ? `<span class="note-pill">${noteLabels[note]}</span><span class="finger">${position.finger}</span>` : `<span class="note-pill" aria-hidden="true"> </span>`;
+          cell.setAttribute('aria-label', `${noteLabels[note]} na corda ${string.label}, ${position.label}`);
+          cell.addEventListener('click', () => {
+            playNote(note);
+            showToast(`${noteLabels[note]} na corda ${string.label} - ${position.label}`);
+          });
+          fingerboard.appendChild(cell);
+        });
+      });
+    }
+    function renderRoutine() {
+      const routineList = document.getElementById('routineList');
+      routine.forEach(([title, text], index) => {
+        const step = document.createElement('label');
+        step.className = 'routine-step';
+        step.innerHTML = `<div class="badge">${index + 1}</div><div><strong>${title}</strong><span>${text}</span></div><input type="checkbox" />`;
+        routineList.appendChild(step);
+      });
+    }
+    function playScale() {
+      const scale = getScale();
+      scale.notes.concat(scale.root).forEach((note, index) => window.setTimeout(() => playNote(note), index * 360));
+      showToast(`Escala de ${scale.name}`);
+    }
+    function randomChallenge() {
+      challengeText.textContent = challenges[Math.floor(Math.random() * challenges.length)];
+      showToast('Novo desafio pronto');
+    }
+    function metronomeClick() {
+      playTone(900, 0.055, 0.1, 'square');
+      beatLight.classList.add('on');
+      window.setTimeout(() => beatLight.classList.remove('on'), 90);
+    }
+    function startMetronome() {
+      stopMetronome();
+      metronomeClick();
+      metroId = window.setInterval(metronomeClick, Math.round(60000 / Number(bpmRange.value)));
+      metroStatus.textContent = `Tocando em ${bpmRange.value} BPM`;
+    }
+    function stopMetronome() {
+      if (metroId) window.clearInterval(metroId);
+      metroId = null;
+      beatLight.classList.remove('on');
+      metroStatus.textContent = 'Parado';
+    }
+    function formatTime(seconds) {
+      return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
+    }
+    function updateTimer() {
+      timer.textContent = formatTime(remainingSeconds);
+      timerBar.style.width = `${Math.max(0, Math.min(100, ((totalSeconds - remainingSeconds) / totalSeconds) * 100))}%`;
+    }
+    function setTimer(seconds) {
+      totalSeconds = seconds;
+      remainingSeconds = seconds;
+      stopTimer();
+      updateTimer();
+    }
+    function startTimer() {
+      stopTimer();
+      timerId = window.setInterval(() => {
+        remainingSeconds -= 1;
+        updateTimer();
+        if (remainingSeconds <= 0) {
+          stopTimer();
+          remainingSeconds = 0;
+          updateTimer();
+          playTone(660, 0.4, 0.16, 'triangle');
+          showToast('Bloco concluído. Registre uma observação.');
+        }
+      }, 1000);
+    }
+    function stopTimer() {
+      if (timerId) window.clearInterval(timerId);
+      timerId = null;
+    }
+    function loadJournal() { return JSON.parse(localStorage.getItem('bass-journal') || '[]'); }
+    function saveJournalEntries(entries) {
+      localStorage.setItem('bass-journal', JSON.stringify(entries.slice(0, 8)));
+      renderJournal();
+    }
+    function renderJournal() {
+      const entries = loadJournal();
+      journalList.innerHTML = '';
+      if (!entries.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = 'Nenhum registro salvo ainda.';
+        journalList.appendChild(empty);
+        return;
+      }
+      entries.forEach((entry) => {
+        const item = document.createElement('div');
+        item.className = 'journal-entry';
+        item.innerHTML = `<strong>${entry.date}</strong><br>${entry.text}`;
+        journalList.appendChild(item);
+      });
+    }
+    function applyTheme() {
+      document.documentElement.dataset.theme = localStorage.getItem('bass-theme') || 'light';
+    }
+
+    document.getElementById('playScaleBtn').addEventListener('click', playScale);
+    document.getElementById('challengeBtn').addEventListener('click', randomChallenge);
+    document.getElementById('clearBtn').addEventListener('click', () => { viewSelect.value = 'scale'; renderFingerboard(); showToast('Mapa reorganizado'); });
+    document.getElementById('metroStart').addEventListener('click', startMetronome);
+    document.getElementById('metroStop').addEventListener('click', stopMetronome);
+    document.getElementById('timerStart').addEventListener('click', startTimer);
+    document.getElementById('timerPause').addEventListener('click', stopTimer);
+    document.getElementById('timerReset').addEventListener('click', () => setTimer(totalSeconds));
+    document.querySelectorAll('[data-time]').forEach((button) => button.addEventListener('click', () => setTimer(Number(button.dataset.time))));
+    scaleSelect.addEventListener('change', renderFingerboard);
+    viewSelect.addEventListener('change', renderFingerboard);
+    bpmRange.addEventListener('input', () => { bpmLabel.textContent = bpmRange.value; if (metroId) startMetronome(); });
+    themeBtn.addEventListener('click', () => {
+      const current = localStorage.getItem('bass-theme') || 'light';
+      localStorage.setItem('bass-theme', current === 'dark' ? 'light' : 'dark');
+      applyTheme();
+    });
+    document.getElementById('saveJournal').addEventListener('click', () => {
+      const text = journalText.value.trim();
+      if (!text) { showToast('Escreva uma observação curta.'); return; }
+      const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date());
+      saveJournalEntries([{ date, text }, ...loadJournal()]);
+      journalText.value = '';
+      showToast('Registro salvo');
+    });
+    document.getElementById('clearJournal').addEventListener('click', () => {
+      localStorage.removeItem('bass-journal');
+      renderJournal();
+      showToast('Diário limpo');
+    });
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+
+    applyTheme();
+    renderScaleOptions();
+    renderFingerboard();
+    renderRoutine();
+    updateTimer();
+    renderJournal();
+  </script>
+</body>
+</html>
