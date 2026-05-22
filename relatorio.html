@@ -260,9 +260,73 @@
     .figure-grid.two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .figure-grid .figure-media { padding: 14px; }
     .figure-grid .figure-media h3 { font-size: 0.98rem; margin-bottom: 4px; }
-    .resource { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
-    .resource a { background: var(--soft); color: var(--accent); }
+    .resource { display: block; padding: 0; overflow: hidden; }
+    .resource a {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      width: 100%;
+      min-height: 100%;
+      padding: 12px;
+      color: inherit;
+      text-decoration: none;
+      background: var(--paper);
+    }
+    .resource a:hover { background: var(--soft); }
+    .resource-title { font-weight: 800; }
+    .resource-meta { color: var(--muted); }
     .footer { color: var(--muted); text-align: center; padding-top: 12px; }
+    .zoomable-image {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+    .zoomable-image:focus-visible { outline: none; box-shadow: var(--focus); }
+    .image-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(8, 15, 20, 0.82);
+      backdrop-filter: blur(10px);
+    }
+    .image-modal.open { display: flex; }
+    .image-modal-panel {
+      position: relative;
+      width: min(1100px, 100%);
+      max-height: 92vh;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .image-modal img {
+      width: 100%;
+      max-height: 88vh;
+      object-fit: contain;
+      display: block;
+      background: var(--paper);
+    }
+    .image-modal-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 1;
+      min-height: 40px;
+      min-width: 40px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--panel);
+      color: var(--ink);
+      font-weight: 900;
+      box-shadow: var(--shadow);
+    }
     @keyframes rainbowDrift {
       0%, 100% { background-position: 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 50%; }
       50% { background-position: 8% 6%, 92% 10%, 86% 88%, 12% 92%, 100% 50%; }
@@ -330,30 +394,29 @@
       </article>
       <aside class="card" aria-label="Resumo das seções do relatório">
         <span class="tag">estrutura</span>
-        <h2>Mapa de organização das figuras</h2>
+        <h2>Organização</h2>
         <div class="list">
-          <div class="row">Visão: abertura com o corpo do baixo.</div>
-          <div class="row">Mapa: braço do contrabaixo e posições.</div>
-          <div class="row">Arco: pegadas e trajetória do arco.</div>
-          <div class="row">Corpo: partes do instrumento e apoio.</div>
+          <div class="row">Visão: abertura.</div>
+          <div class="row">Mapa: braço e posições.</div>
+          <div class="row">Arco: pegadas e trajetória.</div>
+          <div class="row">Corpo: instrumento e apoio.</div>
         </div>
       </aside>
     </section>
 
     <nav class="tabs" role="tablist" aria-label="Seções do relatório">
-      <button class="tab active" data-tab="visao" role="tab">Visão geral</button>
-      <button class="tab" data-tab="mapa" role="tab">Mapa do braço</button>
+      <button class="tab active" data-tab="visao" role="tab">Visão</button>
+      <button class="tab" data-tab="mapa" role="tab">Mapa</button>
       <button class="tab" data-tab="arco" role="tab">Arco</button>
       <button class="tab" data-tab="corpo" role="tab">Corpo</button>
       <button class="tab" data-tab="materiais" role="tab">Materiais</button>
-      <button class="tab" data-tab="proximos" role="tab">Próximos passos</button>
     </nav>
 
     <section class="tab-content active" id="visao" role="tabpanel">
       <div class="grid">
         <article class="card">
           <span class="tag">objetivo</span>
-          <h2>Visão geral do estudo</h2>
+          <h2>Visão geral</h2>
           <p class="sub">A tela principal reúne mapa do braço, escalas, som, metrônomo, timer, rotina e diário local.</p>
           <div class="list">
             <div class="row">Cordas padrão: Mi, Lá, Ré e Sol.</div>
@@ -364,7 +427,7 @@
         </article>
         <article class="card">
           <span class="tag">adaptação</span>
-          <h2>Adaptação em relação ao violoncelo</h2>
+          <h2>Adaptação</h2>
           <table>
             <thead><tr><th>Violoncelo</th><th>Contrabaixo clássico</th></tr></thead>
             <tbody>
@@ -377,9 +440,9 @@
         </article>
         <article class="card figure-media wide">
           <span class="tag">visão geral</span>
-          <h2>Corpo do baixo</h2>
+          <h2>Corpo</h2>
           <p class="sub">Imagem de abertura do instrumento para contextualizar o relatório logo no início.</p>
-          <img src="corpo_arco_baixo_2.png" alt="Corpo do contrabaixo com arco" />
+          <img class="zoomable-image" src="corpo_arco_baixo_2.png" alt="Corpo do contrabaixo com arco" />
         </article>
       </div>
     </section>
@@ -387,70 +450,70 @@
     <section class="tab-content" id="mapa" role="tabpanel">
       <article class="card figure-media">
         <span class="tag">modelo musical</span>
-        <h2>Mapa do braço</h2>
+        <h2>Mapa</h2>
         <p class="sub">O mapa principal foi preparado com cordas em colunas e posições em linhas, usando Mi, Lá, Ré e Sol como cordas abertas.</p>
-        <img src="Bass_chart.jpg" alt="Mapa do braço do contrabaixo" />
+        <img class="zoomable-image" src="Bass_chart.jpg" alt="Mapa do braço do contrabaixo" />
       </article>
     </section>
 
     <section class="tab-content" id="arco" role="tabpanel">
       <article class="card figure-media">
         <span class="tag">técnica</span>
-        <h2>Arco francês e arco alemão</h2>
+        <h2>Arco</h2>
         <p class="sub">Esta seção organiza a pegada, a preparação da mão e a região do arco em que o som é iniciado.</p>
         <div class="figure-grid two-up">
           <article class="card figure-media">
             <span class="tag">francês</span>
             <h3>Pegada francesa - frente</h3>
-            <img src="French bow hold front.jpg" alt="Pegada francesa do arco, vista frontal" />
+            <img class="zoomable-image" src="French bow hold front.jpg" alt="Pegada francesa do arco, vista frontal" />
           </article>
           <article class="card figure-media">
             <span class="tag">francês</span>
             <h3>Pegada francesa - costas</h3>
-            <img src="French bow hold back.jpg" alt="Pegada francesa do arco, vista traseira" />
+            <img class="zoomable-image" src="French bow hold back.jpg" alt="Pegada francesa do arco, vista traseira" />
           </article>
           <article class="card figure-media">
             <span class="tag">francês</span>
             <h3>Pegada alternativa</h3>
-            <img src="Alternative French bow hold.jpg" alt="Pegada francesa alternativa do arco" />
+            <img class="zoomable-image" src="Alternative French bow hold.jpg" alt="Pegada francesa alternativa do arco" />
           </article>
           <article class="card figure-media">
             <span class="tag">alemão</span>
             <h3>Preparação da mão</h3>
-            <img src="Handshake preparation.jpg" alt="Preparação de mão para arco alemão" />
+            <img class="zoomable-image" src="Handshake preparation.jpg" alt="Preparação de mão para arco alemão" />
           </article>
           <article class="card figure-media">
             <span class="tag">alemão</span>
             <h3>Pegada alemã - frente</h3>
-            <img src="German bow hold front.jpg" alt="Pegada alemã do arco, vista frontal" />
+            <img class="zoomable-image" src="German bow hold front.jpg" alt="Pegada alemã do arco, vista frontal" />
           </article>
           <article class="card figure-media">
             <span class="tag">alemão</span>
             <h3>Pegada alemã - costas</h3>
-            <img src="German bow hold back.jpg" alt="Pegada alemã do arco, vista traseira" />
+            <img class="zoomable-image" src="German bow hold back.jpg" alt="Pegada alemã do arco, vista traseira" />
           </article>
         </div>
         <div class="figure-grid">
           <article class="card figure-media">
             <span class="tag">ferrule</span>
             <h3>No talão</h3>
-            <img src="Bow at the frog.jpg" alt="Arco no talão, início do movimento" />
+            <img class="zoomable-image" src="Bow at the frog.jpg" alt="Arco no talão, início do movimento" />
           </article>
           <article class="card figure-media">
             <span class="tag">meio</span>
             <h3>No meio do arco</h3>
-            <img src="Bow at the middle.jpg" alt="Arco no meio do comprimento" />
+            <img class="zoomable-image" src="Bow at the middle.jpg" alt="Arco no meio do comprimento" />
           </article>
           <article class="card figure-media">
             <span class="tag">ponta</span>
             <h3>Na ponta</h3>
-            <img src="Bow at the tip.jpg" alt="Arco próximo da ponta" />
+            <img class="zoomable-image" src="Bow at the tip.jpg" alt="Arco próximo da ponta" />
           </article>
         </div>
         <article class="card figure-media" style="margin-top: 14px;">
           <span class="tag">referência</span>
           <h3>Comparação geral</h3>
-          <img src="Arco contrabaixo alemao e frances.jpg" alt="Comparação entre arco alemão e francês no contrabaixo" />
+          <img class="zoomable-image" src="Arco contrabaixo alemao e frances.jpg" alt="Comparação entre arco alemão e francês no contrabaixo" />
         </article>
       </article>
     </section>
@@ -458,47 +521,62 @@
     <section class="tab-content" id="corpo" role="tabpanel">
       <article class="card figure-media">
         <span class="tag">instrumento</span>
-        <h2>Corpo, postura e apoio</h2>
+        <h2>Corpo</h2>
         <p class="sub">Esta seção reúne corpo do contrabaixo, postura em pé, postura sentado, espigão, cavalete, pestana e voluta.</p>
-        <img src="corpo_arco_baixo.png" alt="Corpo do contrabaixo com arco" />
+        <img class="zoomable-image" src="corpo_arco_baixo.png" alt="Corpo do contrabaixo com arco" />
       </article>
     </section>
 
     <section class="tab-content" id="materiais" role="tabpanel">
       <article class="card">
         <span class="tag">arquivos futuros</span>
-        <h2>Materiais e referências</h2>
+        <h2>Materiais</h2>
         <div class="list">
-          <div class="resource"><span>Braço do contrabaixo</span><span>Bass_chart.jpg</span></div>
-          <div class="resource"><span>Partes do contrabaixo</span><span>corpo_arco_baixo.png</span></div>
-          <div class="resource"><span>Arco francês</span><span>French bow hold front/back</span></div>
-          <div class="resource"><span>Arco alemão</span><span>German bow hold front/back</span></div>
-          <div class="resource"><span>Trajetória do arco</span><span>Bow at the frog/middle/tip</span></div>
-          <div class="resource"><span>História do contrabaixo</span><span>imagem futura</span></div>
-          <div class="resource"><span>Visão geral</span><span>corpo_arco_baixo_2.png</span></div>
-          <div class="resource"><span>Método base</span><span>Movimentos básicos na performance do contrabaixo.pdf</span></div>
-          <div class="resource"><span>Leitura complementar</span><span><a href="https://www.stringbassonline.com/bassbasics.html" target="_blank" rel="noreferrer noopener">stringbassonline.com/bassbasics</a></span></div>
+          <div class="resource"><a href="Bass_chart.jpg" target="_blank" rel="noreferrer noopener"><span class="resource-title">Braço do contrabaixo</span><span class="resource-meta">Bass_chart.jpg</span></a></div>
+          <div class="resource"><a href="corpo_arco_baixo.png" target="_blank" rel="noreferrer noopener"><span class="resource-title">Partes do contrabaixo</span><span class="resource-meta">corpo_arco_baixo.png</span></a></div>
+          <div class="resource"><a href="French bow hold front.jpg" target="_blank" rel="noreferrer noopener"><span class="resource-title">Arco francês</span><span class="resource-meta">French bow hold front/back</span></a></div>
+          <div class="resource"><a href="German bow hold front.jpg" target="_blank" rel="noreferrer noopener"><span class="resource-title">Arco alemão</span><span class="resource-meta">German bow hold front/back</span></a></div>
+          <div class="resource"><a href="Bow at the frog.jpg" target="_blank" rel="noreferrer noopener"><span class="resource-title">Trajetória do arco</span><span class="resource-meta">Bow at the frog/middle/tip</span></a></div>
+          <div class="resource"><a href="PROXIMOS_PASSOS.md" target="_blank" rel="noreferrer noopener"><span class="resource-title">História do contrabaixo</span><span class="resource-meta">referência futura</span></a></div>
+          <div class="resource"><a href="corpo_arco_baixo_2.png" target="_blank" rel="noreferrer noopener"><span class="resource-title">Visão geral</span><span class="resource-meta">corpo_arco_baixo_2.png</span></a></div>
+          <div class="resource"><a href="Movimentos%20b%C3%A1sicos%20na%20performance%20do%20contrabaixo.pdf" target="_blank" rel="noreferrer noopener"><span class="resource-title">Método base</span><span class="resource-meta">Movimentos básicos na performance do contrabaixo.pdf</span></a></div>
+          <div class="resource"><a href="https://www.stringbassonline.com/bassbasics.html" target="_blank" rel="noreferrer noopener"><span class="resource-title">Leitura complementar</span><span class="resource-meta">stringbassonline.com/bassbasics</span></a></div>
         </div>
-      </article>
-    </section>
-
-    <section class="tab-content" id="proximos" role="tabpanel">
-      <article class="card">
-        <span class="tag">para o próximo chat</span>
-        <h2>Próximos passos</h2>
-        <p class="sub">Continuar por etapas: imagens reais, revisão das posições, repertório inicial e publicação no repositório criado.</p>
       </article>
     </section>
 
     <p class="footer">Relatório-base criado para o produto Contrabaixo Clássico em Estudo.</p>
   </main>
 
+  <div class="image-modal" id="imageModal" aria-hidden="true" aria-label="Visualização ampliada de imagem">
+    <div class="image-modal-panel" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+      <button class="image-modal-close" id="imageModalClose" type="button" aria-label="Fechar imagem ampliada">×</button>
+      <img id="imageModalImg" alt="" />
+    </div>
+  </div>
+
   <script>
     const tabs = [...document.querySelectorAll('.tab')];
     const contents = [...document.querySelectorAll('.tab-content')];
     const themeBtn = document.getElementById('themeBtn');
+    const imageModal = document.getElementById('imageModal');
+    const imageModalImg = document.getElementById('imageModalImg');
+    const imageModalClose = document.getElementById('imageModalClose');
     function applyTheme() {
       document.documentElement.dataset.theme = localStorage.getItem('bass-theme') || 'light';
+    }
+    function openImageModal(image) {
+      imageModalImg.src = image.src;
+      imageModalImg.alt = image.alt || '';
+      imageModal.classList.add('open');
+      imageModal.setAttribute('aria-hidden', 'false');
+      imageModalClose.focus();
+    }
+    function closeImageModal() {
+      imageModal.classList.remove('open');
+      imageModal.setAttribute('aria-hidden', 'true');
+      imageModalImg.src = '';
+      imageModalImg.alt = '';
     }
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
@@ -512,6 +590,24 @@
       const current = localStorage.getItem('bass-theme') || 'light';
       localStorage.setItem('bass-theme', current === 'dark' ? 'light' : 'dark');
       applyTheme();
+    });
+    document.querySelectorAll('.zoomable-image').forEach((image) => {
+      image.tabIndex = 0;
+      image.setAttribute('role', 'button');
+      image.addEventListener('click', () => openImageModal(image));
+      image.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openImageModal(image);
+        }
+      });
+    });
+    imageModal.addEventListener('click', (event) => {
+      if (event.target === imageModal) closeImageModal();
+    });
+    imageModalClose.addEventListener('click', closeImageModal);
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && imageModal.classList.contains('open')) closeImageModal();
     });
     applyTheme();
   </script>
